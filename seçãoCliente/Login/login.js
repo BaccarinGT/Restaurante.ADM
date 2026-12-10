@@ -18,8 +18,6 @@ formulario.addEventListener("submit", function(event) {
     // Verifica as informações
     if (email === emailADM && senha === senhaADM) {
 
-        alert("Login realizado com sucesso!");
-
         // Redireciona para o painel administrativo
         window.location.href = "../../seçãoAdm/index.html";
 

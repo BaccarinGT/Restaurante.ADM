@@ -40,6 +40,43 @@
             <button><a href="chekin.html">Chekin</a></button>
         </nav>
     </header>
+
+    <section class="pedidos">
+        <h1>Pedidos</h1>
+        <div class="filtro">
+            <label for="filtro">Filtrar por status:</label>
+            <select id="filtro" name="filtro">
+                <option value="todos">Todos</option>
+                <option value="pendente">Pendente</option>
+                <option value="emAndamento">Em andamento</option>
+                <option value="concluido">Concluído</option>
+            </select>
+        </div>
+
+        <table id="tabelaPedidos">
+            <thead>
+                <tr>
+                    <th>ID do Pedido</th>
+                    <th>Cliente</th>
+                    <th>Data do Pedido</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="corpoTabelaPedidos">
+                
+            </tbody>
+        </table>
+
+    </section>    
+
+    <section class="detalhesPedido" id="detalhesPedido">
+        <h1>Estastisticas Geral de pedidos</h1>
+        <div>
+            <h3></h3>
+        </div>
+        </section>
+    
     <script src="../js/script.js"></script>
 </body>
 
