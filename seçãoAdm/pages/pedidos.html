@@ -9,12 +9,12 @@
     <link rel="stylesheet" href="../css/pedidos.css">
 
     <style>
-       
+
     </style>
 </head>
 
 <body>
-     <header class="topbar">
+    <header class="topbar">
 
         <h3>Painel Administrativo</h3>
 
@@ -34,7 +34,7 @@
     </header>
     <header class="menu">
         <nav>
-            
+
             <button><a href="dashBoard.html">DashBoard</a></button>
             <button><a href="estoque.html">Estoque</a></button>
             <button><a href="chekin.html">Chekin</a></button>
@@ -53,31 +53,28 @@
             </select>
         </div>
 
-        <table id="tabelaPedidos">
-            <thead>
-                <tr>
-                    <th>ID do Pedido</th>
-                    <th>Cliente</th>
-                    <th>Data do Pedido</th>
-                    <th>Status</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
-            <tbody id="corpoTabelaPedidos">
-                
-            </tbody>
-        </table>
+        <div class="lista-pedidos" data-status="pendente">
+            <div class="pedido-info">
+                <h2>Pedido #001</h2>
+                <p>Status: Pendente</p>
+                <button onclick="mostrarDetalhes(this)">
+                    Detalhes
+                </button>
 
-    </section>    
+            </div>
+            <div class="detalhes-pedido" style="display: none;">
+                <h4>Itens do pedido</h4>
 
-    <section class="detalhesPedido" id="detalhesPedido">
-        <h1>Estastisticas Geral de pedidos</h1>
-        <div>
-            <h3></h3>
-        </div>
-        </section>
-    
-    <script src="../js/script.js"></script>
+                <p>2x Hambúrguer artesanal</p>
+                <p>1x Batata frita</p>
+                <p>2x Refrigerante</p>
+            </div>
+
+    </section>
+
+
+
+    <script src="../js/pedidos.js"></script>
 </body>
 
 </html>
