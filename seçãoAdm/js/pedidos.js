@@ -1,19 +1,35 @@
+function filtrarPedidos(status) {
+
+    const pedidos = document.querySelectorAll('.pedido');
+
+    pedidos.forEach(pedido => {
+
+        const statusPedido = pedido.dataset.status;
+
+        if (status === 'todos' || statusPedido === status) {
+
+            pedido.style.display = 'block';
+
+        } else {
+
+            pedido.style.display = 'none';
+
+        }
+
+    });
+
+}
+
 function mostrarDetalhes(botao) {
 
-    const pedido = botao.closest('.pedido');
+    const detalhes = botao.nextElementSibling;
 
-    const detalhes = pedido.querySelector('.detalhes-pedido');
+    detalhes.classList.toggle("aberto");
 
-    if (detalhes.style.display === 'none') {
-
-        detalhes.style.display = 'block';
-        botao.textContent = 'Ocultar detalhes';
-
+    if (detalhes.classList.contains("aberto")) {
+        botao.textContent = "Ocultar detalhes";
     } else {
-
-        detalhes.style.display = 'none';
-        botao.textContent = 'Detalhes';
-
+        botao.textContent = "Detalhes";
     }
 
 }

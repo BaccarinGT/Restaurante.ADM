@@ -1,43 +1,23 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
-
-:root {
-    --fundo: #F5F4F2;
-    --card: #FFFFFF;
-    --texto: #49382C;
-    --slider: #BAA88D;
-    --slidert: #49382C;
-    --borda: #80664E;
-    --bordat: #49382C;
-
-}
-
-.dark {
-    --fundo: #253745;
-    --card: #06141b;
-    --textoh1: #ccd0cf;
-    --textoh2: #9ba8ab;
-    --slider: #4a5c6a;
-    --slidert: #253745;
-    --borda: #4a5c6a;
-    --bordat: #253745;
-}
 
 body {
     margin: 0;
     margin-left: 200px;
     /* mesma largura do menu, para não cobrir o conteúdo */
     font-family: 'Playfair Display', serif;
-    background-color: var(--fundo);
-    color: var(--texto);
+    background-color: #F5F4F2;
+    color: #49382C;
     transition: 0.3s;
     transition: background-color 0.3s, color 0.3s;
 }
 
 /* MENU SUPERIOR */
 .topbar {
+    top: 0;
+    z-index: 1000;
+    position: sticky;
     height: 75px;
-    background-color: var(--card);
-    border-bottom: 1px solid var(--borda);
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #80664E;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -54,7 +34,7 @@ body {
 }
 
 .perfil button {
-    background-color: var(--borda);
+    background-color: #80664E;
     color: white;
     border: none;
     padding: 10px 18px;
@@ -64,7 +44,7 @@ body {
 }
 
 .perfil button:hover {
-    background-color: var(--bordat);
+    background-color: #49382C;
 }
 
 .perfil a {
@@ -89,7 +69,7 @@ body {
     position: absolute;
     cursor: pointer;
     inset: 0;
-    background-color: var(--slider);
+    background-color: #BAA88D;
     border-radius: 30px;
     transition: 0.3s;
 }
@@ -107,7 +87,7 @@ body {
 }
 
 input:checked+.slider {
-    background-color: var(--slidert);
+    background-color: #49382C;
 }
 
 input:checked+.slider::before {
@@ -124,8 +104,8 @@ input:checked+.slider::before {
     width: 200px;
     height: 100vh;
     /* ocupa toda a altura da tela */
-    background-color: var(--card);
-    border-bottom: 1px solid var(--borda);
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #80664E;
     box-shadow: 0 0 18px rgba(0, 0, 0, 0.08);
 }
 
@@ -142,14 +122,14 @@ input:checked+.slider::before {
 
 .menu button {
 
-    background-color: var(--borda);
+    background-color: #80664E;
     border-radius: 30px;
     border: none;
     transition: background-color 0.6s ease;
 }
 
 .menu button:hover {
-    background-color: var(--bordat);
+    background-color: #49382C;
 }
 
 .menu a {
@@ -175,28 +155,145 @@ input:checked+.slider::before {
 .Mensagem h1,
 h3,
 span {
-    color: var(--textoh1);
+    color: #49382C;
 }
 
 .Mensagem h2,
 .Mensagem p {
-    color: var(--textoh2);
+    color: #49382C;
+}
 
+.pedidos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    padding: 10px 50px;
+    align-items: start;
+    margin: 0 auto;
+    box-sizing: border-box;
+    width: 100%;
 }
 
 .pedido {
+
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+
+    margin: 0;
     padding: 20px;
-    border-radius: 12px;
+
+    border-radius: 8px;
     background-color: #fff;
-    margin-bottom: 15px;
+    border: 2px solid #ddd;
+
 }
 
-.detalhes-pedido {
-    margin-top: 15px;
-    padding: 15px;
-    border-top: 1px solid #ddd;
+@media (max-width: 1000px) {
+    .pedidos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .pedidos {
+        grid-template-columns: 1fr;
+        padding: 10px 20px;
+    }
+}
+
+.pedido button {
+    background-color: #80664E;
+    color: #fff;
+    border: none;
+    padding: 8px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.filtro-container {
+    padding: 20px 50px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.filtro-container h1 {
+    color: #49382C;
+    font-size: 32px;
+    margin-right: auto;
+}
+
+.filtro-container label {
+    color: #49382C;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.filtro-container select {
+    appearance: none;
+    -webkit-appearance: none;
+
+    background-color: #FFFFFF;
+    color: #49382C;
+
+    border: 1px solid #80664E;
+    border-radius: 12px;
+
+    padding: 12px 45px 12px 18px;
+
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+
+    outline: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2380664E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+
+    transition: 0.3s ease;
+}
+
+.filtro-container select:hover {
+    border-color: #49382C;
+    box-shadow: 0 3px 12px rgba(73, 56, 44, 0.15);
+}
+
+.filtro-container select:focus {
+    border-color: #49382C;
+    box-shadow: 0 0 0 3px rgba(73, 56, 44, 0.15);
+}
+
+.filtro-container select option {
+    background-color: #FFFFFF;
+    color: #49382C;
 }
 
 .detalhes-pedido p {
     margin: 8px 0;
+}
+
+.detalhes-pedido {
+    margin-top: 15px;
+    padding: 0 15px;
+    border-top: 1px solid #ddd;
+
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+
+    transition: max-height 0.5s ease,
+        opacity 0.4s ease,
+        padding 0.4s ease;
+}
+
+.detalhes-pedido.aberto {
+    max-height: 600px;
+    opacity: 1;
+    padding: 15px;
 }
