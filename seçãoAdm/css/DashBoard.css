@@ -24,7 +24,7 @@
 
         body {
             margin: 0;
-            margin-left: 200px;
+            margin-left: 135px;
             /* mesma largura do menu, para não cobrir o conteúdo */
             font-family: 'Playfair Display', serif;
             background-color: var(--fundo);
@@ -43,7 +43,6 @@
             justify-content: space-between;
 
             padding: 0 30px;
-            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
         }
 
         /* PERFIL */
@@ -58,7 +57,7 @@
             color: white;
             border: none;
             padding: 10px 18px;
-            border-radius: 8px;
+            border-radius: 1000px;
             cursor: pointer;
             transition: background-color 0.6s ease;
         }
@@ -121,12 +120,11 @@
             top: 0;
             left: 0;
             /* encosta no lado esquerdo */
-            width: 200px;
+            width: 135px;
             height: 100vh;
             /* ocupa toda a altura da tela */
             background-color: var(--card);
             border-bottom: 1px solid var(--borda);
-            box-shadow: 0 0 18px rgba(0, 0, 0, 0.08);
         }
 
         .menu nav {
@@ -143,7 +141,7 @@
         .menu button {
 
             background-color: var(--borda);
-            border-radius: 30px;
+            border-radius: 1000px;
             border: none;
             transition: background-color 0.6s ease;
         }
